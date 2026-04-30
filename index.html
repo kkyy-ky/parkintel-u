@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARKINTEL-U</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+}
+
+header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+select {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.tersedia { color: green; font-weight: bold; }
+.penuh { color: red; font-weight: bold; }
+
+footer {
+    text-align: center;
+    background: #1e3a8a;
+    color: white;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PARKINTEL-U</h1>
+<p>Smart Parking Campus</p>
+</header>
+
+<div class="container">
+
+<!-- FILTER -->
+<div class="card">
+<h2>🔍 Filter Area Parkir</h2>
+<select id="filter">
+<option value="all">Semua Area</option>
+<option value="GKU">GKU</option>
+<option value="TULT">TULT</option>
+<option value="CACUK">CACUK</option>
+</select>
+
+<button onclick="generateParking()">Cek Parkir Real-Time</button>
+</div>
+
+<!-- HASIL -->
+<div id="hasil" class="grid"></div>
+
+<!-- INFO -->
+<div class="card">
+<h2>📍 Informasi Lokasi Parkir</h2>
+<p>GKU → Area pusat kampus (ramai)</p>
+<p>TULT → Area fakultas teknik (sedang)</p>
+<p>CACUK → Area relatif kosong</p>
+</div>
+
+<!-- PREDIKSI -->
+<div class="card">
+<h2>📊 Prediksi Kepadatan</h2>
+<p id="prediksi"></p>
+</div>
+
+</div>
+
+<footer>
+© 2026 PARKINTEL-U
+</footer>
+
+<script>
+const areas = ["GKU", "TULT", "CACUK"];
+
+function generateParking() {
+    let filter = document.getElementById("filter").value;
+    let html = "";
+
+    let jam = new Date().getHours();
+    let prediksiText = "";
+
+    if (jam >= 8 && jam <= 14) {
+        prediksiText = "Jam sibuk: kemungkinan parkir penuh 🚫";
+    } else {
+        prediksiText = "Relatif lengang: parkir tersedia ✅";
+    }
+
+    document.getElementById("prediksi").innerText = prediksiText;
+
+    areas.forEach(area => {
+        if (filter === "all" || filter === area) {
+
+            let slot = Math.floor(Math.random() * 20);
+            let status = slot > 5 ? "Tersedia" : "Penuh";
+
+            html += `
+            <div class="card">
+                <h3>${area}</h3>
+                <p>Slot tersedia: ${slot}</p>
+                <p class="${status === 'Tersedia' ? 'tersedia' : 'penuh'}">
+                    ${status}
+                </p>
+            </div>`;
+        }
+    });
+
+    document.getElementById("hasil").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
